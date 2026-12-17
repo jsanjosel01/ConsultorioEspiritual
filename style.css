@@ -1,0 +1,579 @@
+* { 
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos */
+:root {
+  --fondo-espacio: #200b2e; /* Morado muy oscuro */
+  --tarjeta-bg: #3a154a; /* Morado consultorio */
+  --dorado: #ffc107; /* Dorado brillante para los botones */
+  --texto-claro: #f8e5ff; /* Blanco rosado */
+  --texto-mutado: #d395d9; /* Lila suave */
+  --borde: #59256e;
+  --fondo-input: #2b113b;
+}
+
+body {
+  background-color: var(--fondo-espacio);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(156, 39, 176, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.12), transparent 45%),
+    radial-gradient(circle at 50% 0%, #3a1254 0%, #160522 100%);
+  color: var(--texto-claro);
+  font-family: 'Lora', serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+main {
+  width: 100%;
+  max-width: 480px; 
+  padding: 20px;
+}
+
+header {
+  width: 100%;
+  max-width: 480px;
+  padding: 0 20px;
+}
+
+.intro {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+/* CAMBIOS DE PANTALLA */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pantalla {
+  display: none; /* todas ocultas por defecto */
+}
+
+.pantalla.activa {
+  display: flex; /* flex para poder centrar */
+  flex-direction: column;
+  justify-content: center;
+  animation: aparecer 0.35s ease-out;
+}
+
+/* Las tarjetas, cards */
+.tarjeta {
+  position: relative;
+  z-index: 1;
+  background: rgba(58, 21, 74, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 193, 7, 0.22);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.tarjeta h1 {
+  color: var(--dorado);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  margin-bottom: 12px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 12px rgba(255, 193, 7, 0.25);
+}
+
+.adorno-portada {
+  font-size: 1.4rem;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.tarjeta h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 10px auto 0 auto;
+  background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+  opacity: 0.65;
+}
+
+#pantalla-gameover h1 {
+  color: #ff6b81;
+  text-shadow: none;
+}
+
+#pantalla-gameover h1::after {
+  background: linear-gradient(90deg, transparent, #ff6b81, transparent);
+}
+
+.tarjeta p.intro {
+  color: var(--texto-mutado);
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* FORMULARIO  */
+#formulario-inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+#formulario-inicio label {
+  display: block; 
+  width: 100%;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-align: left;
+  color: var(--texto-mutado);
+  font-size: 14px;
+}
+
+#formulario-inicio input, 
+#formulario-inicio select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background-color: var(--fondo-input);
+  color: var(--texto-claro);
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#formulario-inicio input:focus, 
+#formulario-inicio select:focus {
+  outline: none;
+  border-color: var(--dorado); 
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.3); /* pequeño brillo dorado al seleccionarlos */
+}
+
+/* Validación */
+.invalido {
+  border: 2px solid #ff4d4d !important;
+  background-color: rgba(255, 77, 77, 0.1);
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.6);
+}
+
+/* Cuando lo hace bien, el recuadro se pone VERDE */
+.valido {
+  border: 2px solid #4CAF50 !important;
+}
+
+.error-campo {
+  width: 100%;
+  text-align: left;
+  color: #ff8fa3;
+  font-size: 13px;
+  margin-top: -4px;
+  margin-bottom: 6px;
+  display: none;
+}
+
+.error-campo.visible {
+  display: block;
+}
+
+/* Escena 3 drag and drop */
+#estanteria-objetos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 193, 7, 0.15);
+}
+
+/* Diseño de cada objeto arrastrable */
+.objeto-magico {
+  background: rgba(32, 11, 46, 0.85);
+  border: 1px solid rgba(211, 149, 217, 0.25);
+  color: var(--texto-claro);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: grab;
+  font-size: 14px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.objeto-magico:hover {
+  transform: translateY(-2px);
+  border-color: var(--dorado);
+  box-shadow: 0 4px 14px rgba(255, 193, 7, 0.2);
+}
+
+.objeto-magico:active {
+  cursor: grabbing;
+}
+
+/* Efecto cuando lo estamos arrastrando */
+.objeto-magico.arrastrando {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+/* Diseño del altar */
+#tapete-magico {
+  background-color: var(--fondo-input);
+  box-shadow: inset 0 0 28px rgba(156, 39, 176, 0.28);
+  border: 2px dashed rgba(255, 193, 7, 0.35);
+  color: var(--texto-mutado);
+  border-radius: 16px;
+  padding: 28px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* Cuando arrastramos algo por encima del tapiz (Dragover) */
+#tapete-magico.sobre-tapete {
+  background-color: #4a1d63; /* Se ilumina */
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+/* Cuando completa los 3 amuletos (Aura alineada) */
+@keyframes latidoAura {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(255, 193, 7, 0.35), inset 0 0 20px rgba(255, 193, 7, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(255, 193, 7, 0.65), inset 0 0 30px rgba(255, 193, 7, 0.35);
+  }
+}
+
+#tapete-magico.alineada {
+  background-color: #2e1042;
+  border: 2px solid var(--dorado);
+  color: var(--dorado);
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.55);
+  animation: latidoAura 1s ease-in-out infinite;
+}
+
+/* Mensaje de error flotante (toast) */
+#mensaje-altar, #mensaje-ritual {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  padding: 10px 14px;
+  background: rgba(74, 14, 28, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 107, 129, 0.55);
+  color: #ffb3c1;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#mensaje-altar.visible, #mensaje-ritual.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* BARRA DE ENERGIA*/
+#barra-energia {
+  background: rgba(58, 21, 74, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 193, 7, 0.22);
+  border-radius: 12px;
+  padding: 10px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dorado);
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+#contenedor-energia {
+  display: flex;
+  gap: 8px;
+}
+
+.icono-energia {
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.icono-energia.apagada {
+  filter: grayscale(100%);
+  opacity: 0.3;
+  transform: scale(0.85);
+}
+
+/* Pantalla 4 tirada de cartas */
+#mazo-cartas {
+  font-size: 5rem;
+  cursor: pointer;
+  margin: 20px 0;
+  transition: transform 0.3s ease-in-out; 
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* separación entre las cartas */
+}
+
+/* estilo a los num */
+#mazo-cartas span {
+  font-size: 2.5rem;
+  font-family: 'Cinzel', serif; 
+  color: var(--texto-claro);
+  text-shadow: 0 0 12px rgba(248, 229, 255, 0.6);
+}
+
+/* gire de cartas a 90 grados en el eje Y */
+.girando {
+  transform: rotateY(90deg);
+}
+
+/* Botón de ir al altar */
+#btn-ir-velas {
+  display: none; 
+  margin: 20px auto 0 auto;
+}
+
+/* Pantalla 5 ritual de velas */
+#bola-cristal {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  letter-spacing: 8px;
+  padding-left: 8px;
+  color: var(--dorado);
+  text-shadow: 0 0 14px rgba(255, 193, 7, 0.45);
+  margin: 0 auto 18px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+
+.error-sacudida {
+  animation: sacudir 0.4s ease;
+}
+#altar-velas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+}
+
+.vela-tecla {
+  background: rgba(32, 11, 46, 0.65);
+  border: 1px solid rgba(211, 149, 217, 0.2);
+  border-radius: 10px;
+  padding: 6px 4px;
+  line-height: 1.15;
+  color: var(--texto-claro);
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.vela-tecla:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  background: rgba(255, 193, 7, 0.1);
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.35);
+  transform: translateY(-2px);
+}
+
+.vela-tecla:active {
+  transform: scale(0.95);
+  background: rgba(255, 193, 7, 0.2);
+}
+
+/* Contenedor de los botones soplar y conjurar */
+#controles-ritual {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ESCENA 6: PANTALLA FINAL */
+#controles-final {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* LOS BOTONES DEL JUEGO */
+.boton-principal, .btnFinal {
+  background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+  color: #200b2e;
+  font-size: 14px;
+  padding: 12px 18px;
+  font-weight: bold;
+  font-family: 'Cinzel', serif; 
+  text-transform: uppercase; 
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  width: 100%;
+  max-width: 260px;
+  text-align: center;
+  display: block;
+  margin: 22px auto 0 auto;
+  box-shadow: 0 6px 18px rgba(255, 193, 7, 0.25);
+}
+
+#controles-ritual .boton-principal {
+  margin: 0;
+  flex: 1;
+  max-width: 160px;
+}
+
+/* Efecto al pasar el ratón por encima (Hover) */
+.boton-principal:hover, .btnFinal:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 193, 7, 0.45);
+}
+
+/* Botón soplar */
+#btn-soplar {
+  background: transparent;
+  color: var(--texto-mutado);
+  border: 1px solid rgba(211, 149, 217, 0.45);
+  box-shadow: none;
+}
+
+#btn-soplar:hover {
+  background: rgba(255, 193, 7, 0.08);
+  color: var(--dorado);
+  border-color: var(--dorado);
+  box-shadow: none;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 480px) {
+  main, header {
+    padding: 0 14px;
+  }
+
+  .tarjeta {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  #mazo-cartas {
+    font-size: 3.2rem;
+    gap: 10px;
+  }
+}
+@keyframes levitar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+#mazo-cartas {
+  animation: levitar 3s ease-in-out infinite;
+}
+
+#mazo-cartas:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.55));
+}
+
+
+/* Partículas mágicas efecto del fondo */
+header, main {
+  position: relative;
+  z-index: 1;
+}
+
+#fondo-particulas {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particula-magica {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: var(--dorado);
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.8);
+  opacity: 0;
+  animation: flotarMagia linear infinite;
+}
+
+.particula-magica.lila {
+  background: var(--texto-mutado);
+  box-shadow: 0 0 8px rgba(211, 149, 217, 0.8);
+}
+
+@keyframes flotarMagia {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--opacidad-max, 0.55);
+  }
+  85% {
+    opacity: var(--opacidad-max, 0.55);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--deriva, 20px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fondo-particulas {
+    display: none;
+  }
+}
+
+

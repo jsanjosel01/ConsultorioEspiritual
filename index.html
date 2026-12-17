@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madame Rous · Consultorio Espiritual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src='script.js' defer></script>
+
+    <!-- letras de googlefonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+
+</head>
+<body>
+  
+  <!-- CABECERA -->
+   <!-- Barra de energia -->
+    <header>
+      <div id="barra-energia" style="display: none;">
+        <span>Energía astral</span>
+        <div id="contenedor-energia"></div>
+     </div>
+    </header>
+
+  <main>
+
+    <!-- ESCENA 1 Presentación de bienvenida -->
+    <section class="tarjeta pantalla activa" id="pantalla-bienvenida">
+      <h1> Consultorio espiritual </h1>
+      <p class="intro">¡Jelouuu, mis amores! Soy Madame Rous. Las cartas están calientes y el universo tiene un chisme de los grandes para ti. ¿Estás preparad@ para la verdad?</p>
+      <button id="btn-empezar" class="boton-principal">Échame las cartas</button>
+    </section>
+
+    <!-- ESCENA 2 Formulario registro de energía -->
+    <section class="tarjeta pantalla" id="pantalla-registro">
+      <h1>Limpieza de aura</h1>
+      <p class="intro">Para tirarte las cartas y ver tu futuro, necesito saber quién entra en mi consultorio. ¡Y no me mientas que mis cuarzos lo detectan todo!</p>
+      
+      <form id="formulario-inicio">
+        <label for="campo-nombre">Nombre</label>
+        <input type="text" id="campo-nombre" class="campo-texto" placeholder="Escribe tu nombre" required>
+        <p id="error-nombre" class="error-campo" aria-live="polite"></p>
+        
+        <label for="campo-signo">Signo</label>
+        <select id="campo-signo" class="campo-texto" required>
+          <option value="" disabled selected>¿Qué signo eres?</option>
+          <option value="fuego">Aries, Leo, Sagitario (Fuego)</option>
+          <option value="tierra">Tauro, Virgo, Capricornio (Tierra)</option>
+          <option value="aire">Géminis, Libra, Acuario (Aire)</option>
+          <option value="agua">Cáncer, Escorpio, Piscis (Agua)</option>
+        </select>
+
+        <button type="submit" class="boton-principal">Barajar las cartas</button>
+      </form>
+    </section>
+
+    <!-- ESCENA 3 el altar -->
+    <section class="tarjeta pantalla" id="pantalla-altar">
+      <h1>El altar de Madame Rous</h1>
+      <p class="intro">¡Cuidado con lo que tocas! Arrastra solo los 3 amuletos mágicos a mi tapiz. ¡Si me pones cosas erróneas, te echaré un mal de ojo!</p>
+      
+      <!-- Se generan los objetos usando un bucle -->
+      <div id="estanteria-objetos"></div>
+
+      <!-- zona drop -->
+      <div id="tapete-magico"> Arrastra los amuletos aquí (0/3)</div>
+
+      <!-- msn para cuando el jugador se equivoque -->
+      <div id="mensaje-altar"></div>
+    </section>
+
+    <!-- ESCENA 4 el tarot-->
+    <section class="tarjeta pantalla" id="pantalla-tarot">
+      <h1>La tirada del tarot</h1>
+      <p class="intro" id="mensaje-tarot">Las energías están alineadas. Haz clic en las cartas para revelar qué te dicen los arcanos, no tengas miedo...</p>
+
+      <!-- mazo de cartas -->
+      <div id="mazo-cartas"> 🎴🎴🎴</div>
+      
+      <!-- resultado -->
+      <div id="resultado-tarot"></div>
+      
+      <button id="btn-ir-velas" class="boton-principal" style="display: none;">Comenzar ritual</button>
+    </section>
+
+    <!-- ESCENA 5 el ritual de velas-->
+    <section class="tarjeta pantalla" id="pantalla-ritual">
+      <h1>Ritual de las velas</h1>
+      <p class="intro">Para poder comenzar el ritual tendrás que tocar las velas en el orden del número sagrado y así poder salir de mi consultorio.</p>
+    
+      <!-- se pintan el num de los arcanos -->
+      <div id="bola-cristal"> --- </div>
+
+      <!-- teclado velas -->
+      <div id="altar-velas">
+        <button class="vela-tecla" data-digit="1">🕯️<br>1</button>
+        <button class="vela-tecla" data-digit="2">🕯️<br>2</button>
+        <button class="vela-tecla" data-digit="3">🕯️<br>3</button>
+        <button class="vela-tecla" data-digit="4">🕯️<br>4</button>
+        <button class="vela-tecla" data-digit="5">🕯️<br>5</button>
+        <button class="vela-tecla" data-digit="6">🕯️<br>6</button>
+        <button class="vela-tecla" data-digit="7">🕯️<br>7</button>
+        <button class="vela-tecla" data-digit="8">🕯️<br>8</button>
+        <button class="vela-tecla" data-digit="9">🕯️<br>9</button>
+        <!-- <button class="vela-tecla" data-digit="0">🕯️<br>0</button> -->
+      </div>
+
+      <div id="controles-ritual">
+        <button id="btn-soplar" class="boton-principal">Soplar</button>
+        <button id="btn-conjurar" class="boton-principal">Conjurar</button>
+      </div>
+
+      <div id="mensaje-ritual"></div>
+      
+    </section>
+
+    <!-- ESCENA 6 cierre final -->
+    <section class="tarjeta pantalla" id="pantalla-final">
+      <h1>¡Las cartas han hablado!</h1>
+
+      <!--msn final de despedida de Madame Rous -->
+      <p class="intro" id="mensaje-final"></p>
+      
+      <div id="controles-final">
+        <button id="btn-final" class="btnFinal">Volver al mundo</button>
+      </div>
+    </section>
+
+    <!-- ESCENA game over -->
+    <section class="tarjeta pantalla" id="pantalla-gameover">
+      <h1>¡Visión nublada!</h1>
+      <p class="intro">Has metido demasiadas cosas erróneas en mi altar, me has bajado las energías.<br>¡Fuera de mi consultorio!</p>
+      <button id="btn-reiniciar" class="boton-principal">Limpiar aura y salir</button>
+    </section>
+
+    <!-- Particulas efecto -->
+    <div id="fondo-particulas" aria-hidden="true"></div>
+
+  </main>
+  
+</body>
+</html>
